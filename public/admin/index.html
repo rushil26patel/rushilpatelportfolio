@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+  <title>Owner Dashboard — Rushil Patel</title><link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/admin/editor.css"><script type="module" src="/admin/editor.js"></script>
+</head>
+<body>
+  <header class="head"><div class="head-inner wrap"><a class="brand" href="/">Rushil Patel</a><span class="project-label">Owner Dashboard</span></div></header>
+  <main class="wrap dashboard">
+    <p class="project-label">Portfolio administration</p><h1>Owner dashboard</h1>
+    <p id="auth-status" role="status">Checking your session…</p>
+    <form id="login" class="auth" hidden>
+      <label>Email address<input type="email" name="email" autocomplete="username" required></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      <div class="admin-actions"><button class="btn primary">Sign in</button><button type="button" class="btn" id="recovery">Reset password</button></div>
+    </form>
+    <form id="set-password" class="auth" hidden>
+      <label>New password<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="btn primary">Set password</button>
+    </form>
+    <div id="editor" hidden>
+      <p class="dashboard-intro">Edit your portfolio, preview your draft, and publish when it’s ready.</p>
+      <div class="admin-toolbar"><div class="admin-actions"><button class="btn" id="preview">Preview draft</button><button class="btn primary" id="publish">Publish updates</button><button class="btn" id="sign-out">Sign out</button></div><p id="edit-status" role="status"></p></div>
+      <form id="edit-fields" novalidate></form>
+    </div>
+  </main>
+  <dialog class="preview-dialog" id="preview-dialog" aria-label="Portfolio draft preview"><div class="preview-toolbar"><p>Draft preview — not published</p><button type="button" id="close-preview" autofocus>Close preview ✕</button></div><iframe title="Draft portfolio preview" id="preview-frame"></iframe></dialog>
+</body>
+</html>
